@@ -1,0 +1,56 @@
+{
+  "project_info": {
+    "project_number": "914674822581",
+    "firebase_url": "https://udrive-new-c5def-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "udrive-new-c5def",
+    "storage_bucket": "udrive-new-c5def.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:914674822581:android:55f158c6a02cd0c16f3dfc",
+        "android_client_info": {
+          "package_name": "com.udrive.ridertaxiapp.taxiapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "914674822581-hvqifdm65lqlcitk44qm23pp3dolqju2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.udrive.ridertaxiapp.taxiapp",
+            "certificate_hash": "39b778f8735e313bfe47ce32ecc6f3afb71fe46d"
+          }
+        },
+        {
+          "client_id": "914674822581-uldqcgmej9s9oimbij36s3f7c0pp33nq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.udrive.ridertaxiapp.taxiapp",
+            "certificate_hash": "f377a29ea16c0594b9621ee39b5a0b760679dab1"
+          }
+        },
+        {
+          "client_id": "914674822581-bedljeqoneofrseai6l0jf3eb99gh7j7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAQMYS7L_PsV71SaTUtG3kV2gQpGwqaYyk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "914674822581-bedljeqoneofrseai6l0jf3eb99gh7j7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
