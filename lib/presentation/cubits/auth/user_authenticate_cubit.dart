@@ -45,6 +45,7 @@ class AuthUserAuthenticateCubit extends Cubit<AuthUserAuthenticateState> {
       required String phoneNumber,
       required String phoneCountry,
       required String otpValue,
+      String? userType,
       String? verificationId}) async {
     try {
       clearData(context);
@@ -60,6 +61,7 @@ class AuthUserAuthenticateCubit extends Cubit<AuthUserAuthenticateState> {
           phoneNumber: phoneNumber,
           phoneCountry: phoneCountry,
           otpValue: otpValue,
+          userType: userType ?? "user",
           firebaseToken: firebaseToken);
 
       if (response["status"] == 200) {

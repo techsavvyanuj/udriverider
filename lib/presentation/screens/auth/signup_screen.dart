@@ -92,6 +92,7 @@ class _SignUpState extends State<SignUp> {
                                   loginWithSocialMedia: false,
                                   routeString: "SignUp",
                                   verificationId: state.verificationId,
+                                  name: state.signUpData['name']
                                 )));
                   } else if (state is SignUpFailure) {
                     Widgets.hideLoder(context);
@@ -384,9 +385,7 @@ class _SignUpState extends State<SignUp> {
                                                 phoneNumber:
                                                     textEditingSingUpControllerPhoneNumber
                                                         .text,
-                                                email:
-                                                    textEditingSignUpControllerEmail
-                                                        .text,
+                                                userType: "user",
                                               );
                                         }
                                       },

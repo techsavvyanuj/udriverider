@@ -47,6 +47,9 @@ class AuthOtpVerifyCubit extends Cubit<OtpVerifyState> {
       bool? changeEmail,
       bool? changeMobile,
       bool? loginWithGoogle,
+      String? userType,
+      String? name,
+      bool? isSignUp,
       String? verificationId}) async {
     try {
       emit(OtpLoading());
@@ -68,6 +71,37 @@ class AuthOtpVerifyCubit extends Cubit<OtpVerifyState> {
           emit(OtpSuccess(LoginModel.fromJson(response)));
         } else {
           emit(OtpFailure(response['error']));
+        }
+      } else if (isSignUp == true) {
+        final response = await authRepository.signUp(
+          name: name,
+          phoneNumber: phone,
+          email: email,
+          phoneCountry: countryCode,
+          defaultCountry: defaultCountry,
+          userType: userType,
+          firebaseToken: firebaseToken,
+        );
+
+        if (response["status"] == 200) {
+          box.put('Remember', true);
+          box.put('Firstuser', true);
+          LoginModel loginModel = LoginModel.fromJson(response);
+          context?.read<BookRideRealTimeDataBaseCubit>().updateUserDetails(
+              userName: loginModel.data?.firstName,
+              userPhoneNumber:
+                  "${loginModel.data?.phoneCountry} ${loginModel.data?.phone}",
+              userId: loginModel.data?.id?.toInt() ?? 0);
+
+          UserData userObj = UserData();
+
+          userObj.saveLoginData("UserData", jsonEncode(response));
+          emit(
+            OtpSuccess(LoginModel.fromJson(response),
+                successMessage: response["message"]),
+          );
+        } else {
+          emit(OtpFailure(response['error'] ?? 'Sign up failed'));
         }
       } else {
         final response = await authRepository.otpVerify(

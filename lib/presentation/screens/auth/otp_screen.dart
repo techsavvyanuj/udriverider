@@ -28,6 +28,7 @@ class OtpScreen extends StatefulWidget {
   final String? routeString;
   final bool? loginWithSocialMedia;
   final String? verificationId;
+  final String? name;
 
   const OtpScreen(
       {super.key,
@@ -40,7 +41,8 @@ class OtpScreen extends StatefulWidget {
       this.changeEmail,
       this.defaultCountry,
       this.loginWithSocialMedia,
-      this.verificationId});
+      this.verificationId,
+      this.name});
 
   @override
   State<OtpScreen> createState() => _OtpScreenState();
@@ -382,6 +384,7 @@ class _OtpScreenState extends State<OtpScreen> {
                                                           otpValue:
                                                               textEditingOtpController
                                                                   .text,
+                                                          userType: "user",
                                                           verificationId: widget.verificationId);
                                               } else {
                                                 context
@@ -407,6 +410,9 @@ class _OtpScreenState extends State<OtpScreen> {
                                                             .defaultCountry,
                                                         loginWithGoogle: widget
                                                             .loginWithSocialMedia,
+                                                        userType: "user",
+                                                        name: widget.name,
+                                                        isSignUp: widget.routeString == "SignUp",
                                                         verificationId: widget.verificationId);
                                               }
                                             }

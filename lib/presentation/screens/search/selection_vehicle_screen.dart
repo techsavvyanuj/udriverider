@@ -4,11 +4,11 @@ import 'package:ride_on/core/extensions/workspace.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
+
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:ride_on/core/utils/translate.dart';
 import 'package:ride_on/presentation/screens/Search/send_ride_request_screen.dart';
-import '../../../core/services/data_store.dart';
+
 import '../../../core/utils/common_widget.dart';
 import '../../../core/utils/theme/project_color.dart';
 import '../../cubits/book_ride_cubit.dart';
@@ -39,6 +39,20 @@ class _SelectionVehicleScreenState extends State<SelectionVehicleScreen> {
   int selectedIdIndex = -1;
   double traveCharge = 0.0;
   int setIndex=-1;
+
+  /// Returns local asset path based on vehicle name when backend image is missing
+  String _getLocalVehicleAsset(String? vehicleName) {
+    final name = (vehicleName ?? '').toLowerCase();
+    if (name.contains('bike') || name.contains('moto')) {
+      return 'assets/images/bike.png';
+    } else if (name.contains('auto') || name.contains('tuk')) {
+      return 'assets/images/auto.png';
+    } else if (name.contains('parcel') || name.contains('delivery') || name.contains('van')) {
+      return 'assets/images/parcel van.png';
+    } else {
+      return 'assets/images/car.png';
+    }
+  }
 
 
   Map<String,dynamic> selectedVehicleData={};
@@ -367,14 +381,21 @@ class _SelectionVehicleScreenState extends State<SelectionVehicleScreen> {
                                         SizedBox(
                                           width: 80,
                                           height: 40,
-                                          child: Image.network(
-                                            data["image"],
-                                            fit: BoxFit.contain,
-                                            
-                                            errorBuilder: (_, __, ___) =>
-                                                SvgPicture.asset(
-                                                    "assets/images/car.svg"),
-                                          ),
+                                          child: (data["image"] == null ||
+                                                  data["image"].toString().isEmpty)
+                                              ? Image.asset(
+                                                  _getLocalVehicleAsset(data["vehicleName"]),
+                                                  fit: BoxFit.contain,
+                                                )
+                                              : Image.network(
+                                                  data["image"].toString(),
+                                                  fit: BoxFit.contain,
+                                                  errorBuilder: (_, __, ___) =>
+                                                      Image.asset(
+                                                        _getLocalVehicleAsset(data["vehicleName"]),
+                                                        fit: BoxFit.contain,
+                                                      ),
+                                                ),
                                         ),
                                         const SizedBox(width: 10),
                                         Text(
@@ -393,7 +414,7 @@ class _SelectionVehicleScreenState extends State<SelectionVehicleScreen> {
                                         CrossAxisAlignment.end,
                                         children: [
                                           Text(
-                                            "$currency $fare",
+                                            "₹$fare",
                                             style: TextStyle(
                                               fontSize: 14,
                                               color: blackColor,
@@ -449,12 +470,21 @@ class _SelectionVehicleScreenState extends State<SelectionVehicleScreen> {
                   context.read<BookRideUserCubit>().removeBookRideState();
                   context.read<DriverNearByCubit>().resetNearByDriverState();
                   context.read<RideRequestCubit>().resetState();
-                  box.delete("rideId");
+                  // Find the selected vehicle data safely by ID instead of relying on setIndex
+                  final selectedData = widget.fareList.firstWhere(
+                    (element) => element["id"] == selectedIdIndex,
+                    orElse: () => widget.fareList.isNotEmpty ? widget.fareList[0] : {},
+                  );
 
+                  if (selectedData.isEmpty) {
+                    showErrorToastMessage("Vehicle selection error. Please try again.");
+                    return;
+                  }
 
-                  goTo(SendRideRequestScreen(selectedVehicleData: widget.fareList[setIndex], statusOfRide: "",));
-
-
+                  goTo(SendRideRequestScreen(
+                    selectedVehicleData: selectedData,
+                    statusOfRide: "",
+                  ));
                 },
               ),
             ))

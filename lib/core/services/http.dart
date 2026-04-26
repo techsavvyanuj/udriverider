@@ -33,7 +33,7 @@ Future<dynamic> httpPost(path, data, {required BuildContext context}) async {
     };
 
     data['module_id'] = "2";
-    data['user_type'] = "user";
+    data['user_type'] ??= "user";
     data['latitude'] = latitudeGlobal;
     data['longitude'] = longitudeGlobal;
     data['token'] ??= token;
@@ -124,7 +124,7 @@ Future<dynamic> httpGet(String path, Map<String, dynamic> data,
       'Authorization': "Bearer $bearerToken",
     };
     data['module_id'] = "2";
-    data['user_type'] = "user";
+    data['user_type'] ??= "user";
     data['latitude'] = latitudeGlobal;
     data['longitude'] = longitudeGlobal;
     data['time_zone'] = "";

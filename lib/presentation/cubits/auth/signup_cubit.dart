@@ -47,7 +47,8 @@ class AuthSignUpCubit extends Cubit<AuthSignUpState> {
       String? phoneNumber,
       String? email,
       String? phoneCountry,
-      String? defaultCountry}) async {
+      String? defaultCountry,
+      String? userType}) async {
     try {
       emit(SignUpLoading());
       
@@ -62,6 +63,7 @@ class AuthSignUpCubit extends Cubit<AuthSignUpState> {
             'phone': phoneNumber,
             'phone_country': phoneCountry,
             'default_country': defaultCountry,
+            'user_type': userType ?? "user",
           }));
         },
         onVerificationFailed: (e) {

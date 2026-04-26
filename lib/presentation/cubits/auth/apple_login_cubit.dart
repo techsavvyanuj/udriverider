@@ -60,13 +60,14 @@ class AppleLoginCubit extends Cubit<AppleLoginState> {
       var email = credential.email ?? '';
       
       final response = await authRepository.socialLogin(
-        name,
-        email,
-        credential.userIdentifier!,
-        "",
-        "apple",
-        credential.identityToken!,
-        credential.authorizationCode,
+        displayName: name,
+        email: email,
+        id: credential.userIdentifier!,
+        profileImage: "",
+        loginType: "apple",
+        identityToken: credential.identityToken!,
+        authorizationCode: credential.authorizationCode,
+        userType: "user",
       );
 
       if (response["status"] == 200) {

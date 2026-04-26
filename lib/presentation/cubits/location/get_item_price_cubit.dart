@@ -46,12 +46,13 @@ class GetItemPriceCubit extends Cubit<GetItemPriceState> {
   Future<void> getItemPrice({
     required int itemTypeId,
     required double distance,
+    required int estimatedDurationMin,
     required BuildContext context,
   }) async {
     try {
       emit(GetItemPriceLoading());
       final response = await vehicleRepository.getItemPrice(
-          context: context, itemTypeId: itemTypeId, distance: distance);
+          context: context, itemTypeId: itemTypeId, distance: distance, estimatedDurationMin: estimatedDurationMin);
       if (response["status"] == 200) {
         GetItemPrice getItemPrice = GetItemPrice.fromJson(response);
 
@@ -172,13 +173,28 @@ class GetDistanceRouteCubit extends Cubit<GetDistanceRouteState> {
         }
 
         final farePerKm = double.tryParse(category.farePerKm.toString()) ?? 0.0;
-        final fare = (distanceInKm * farePerKm).ceil();
+        final baseFare = double.tryParse(category.baseFare.toString()) ?? 0.0;
+        final perMinFare = double.tryParse(category.perMinFare.toString()) ?? 0.0;
+
+        // Parse duration minutes from duration string (e.g. "14 min")
+        int durationMinutes = 0;
+        final durationParts2 = duration.split(" ");
+        for (int j = 0; j < durationParts2.length; j++) {
+          if (durationParts2[j].contains("min")) {
+            durationMinutes = int.tryParse(durationParts2[j - 1]) ?? 0;
+            break;
+          }
+        }
+
+        // New formula: Base Fare + (Per KM × distance) + (Per Min × duration)
+        final fare = (baseFare + (distanceInKm * farePerKm) + (durationMinutes * perMinFare)).ceil();
 
         vehicleFares.add({
           "vehicleName": category.name,
           "fare": fare.toString(),
           "distance": distanceInKm.toStringAsFixed(2),
           "duration": duration,
+          "durationMinutes": durationMinutes,
           "image": category.image,
           "id": category.id,
         });

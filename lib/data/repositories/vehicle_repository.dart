@@ -18,11 +18,13 @@ class VehicleRepository {
   Future<Map<String, dynamic>> getItemPrice(
       {required int itemTypeId,
       required double distance,
+      required int estimatedDurationMin,
       required BuildContext context}) async {
     try {
       Map<String, dynamic> mapData = {
         "item_type_id": itemTypeId,
         "distance": distance,
+        "estimated_duration_min": estimatedDurationMin,
         "coupon_code": "",
         "wallet_amount": "",
         "selected_currency_code": "USD"
@@ -47,6 +49,7 @@ class VehicleRepository {
       required BuildContext context,
       required String itemId,
       required String estimatedDistance,
+      required int estimatedDurationMin,
       required String pickupAddress,
       required String dropOffAddress,
       required String date,
@@ -67,6 +70,7 @@ class VehicleRepository {
         "dropoff_latitude": dropOffLat,
         "dropoff_longitude": dropOffLng,
         "estimated_distance_km": estimatedDistance,
+        "estimated_duration_min": estimatedDurationMin,
         "pickup_address": pickupAddress,
         "dropoff_address": dropOffAddress,
         "service_charge": "",
@@ -77,7 +81,6 @@ class VehicleRepository {
         "coupon_discount": "",
         "discount_price": "",
         "amount_to_pay": totalFare,
-        "estimated_duration_min": ""
       };
       final response = await httpPost(
         Config.bookItem,

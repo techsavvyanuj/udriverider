@@ -100,7 +100,12 @@ void _handleRazorpaySuccess(PaymentSuccessResponse response) async {
 
   if (verified) {
     if (mounted) {
+      // Clear all local ride data so the app doesn't return to this screen on restart
+      box.delete("ride_data");
+      context.read<GetPolylineCubit>().resetPolylines();
+      context.read<BookRideRealTimeDataBaseCubit>().resetState();
       clearAllRiderData(context);
+      
       showModalBottomSheet(
         context: context,
         enableDrag: false,

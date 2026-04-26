@@ -53,16 +53,17 @@ class RazorpayService {
         context: context,
       );
 
-      if (orderResponse['id'] == null) {
+      if (orderResponse['order'] == null || orderResponse['order']['id'] == null) {
         showErrorToastMessage("Failed to create Razorpay order");
         return;
       }
 
-      final String orderId = orderResponse['id'];
+      final String orderId = orderResponse['order']['id'];
+      final String razorpayKey = orderResponse['key'] ?? Config.razorpayKey;
 
       // 2. Open Razorpay checkout
       var options = {
-        'key': Config.razorpayKey,
+        'key': razorpayKey,
         'amount': (amount * 100).toInt(),
         'name': 'Ride On',
         'order_id': orderId,
@@ -99,7 +100,9 @@ class RazorpayService {
         context: context,
       );
 
-      return verifyResponse['status'] == 'success';
+      // The backend returns {message: "Payment verified successfully."} on success
+      return verifyResponse['message'] != null && 
+             verifyResponse['message'].toString().toLowerCase().contains('success');
     } catch (e) {
       debugPrint("Razorpay verify error: $e");
       return false;

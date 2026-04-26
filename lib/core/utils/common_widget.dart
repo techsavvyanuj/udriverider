@@ -478,7 +478,8 @@ Future<Uint8List> createCustomMarkerImage(String imageUrl) async {
     profileImage = await completer.future;
   } catch (e) {
     // Fallback: load default asset image
-    final ByteData data = await rootBundle.load('assets/images/appIcon.png');
+    final ByteData data =
+        await rootBundle.load('assets/images/Udrive_icon.png');
     final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
     final frame = await codec.getNextFrame();
     profileImage = frame.image;
@@ -1094,7 +1095,7 @@ Widget getErrorImage() {
   return Padding(
     padding: const EdgeInsets.all(10),
     child: Image.asset(
-      "assets/images/appIcon.png",
+      "assets/images/Udrive_icon.png",
       fit: BoxFit.contain,
     ),
   );

@@ -66,13 +66,14 @@ class GoogleLoginCubit extends Cubit<GoogleLoginState> {
         if (firebaseUser != null) {
 
           final response = await authRepository.socialLogin(
-            "${result.displayName}",
-            result.email,
-            result.id,
-            "${result.photoUrl}",
-            "google",
-            "",
-            "",
+            displayName: "${result.displayName}",
+            email: result.email,
+            id: result.id,
+            profileImage: "${result.photoUrl}",
+            loginType: "google",
+            identityToken: "",
+            authorizationCode: "",
+            userType: "user",
           );
           if (response["status"] == 200) {
 

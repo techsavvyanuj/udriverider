@@ -37,7 +37,9 @@ class _EmailOtpScreenState extends State<EmailOtpScreen> {
     Future.delayed(
       const Duration(seconds: 1),
       () {
-        textEditingOtpController.text = widget.otpValue!;
+        if (mounted) {
+          textEditingOtpController.text = widget.otpValue!;
+        }
       },
     );
     startResendTimer();
@@ -48,21 +50,34 @@ class _EmailOtpScreenState extends State<EmailOtpScreen> {
   late Timer _timer;
 
   void startResendTimer() {
-    setState(() {
-      _isResendEnabled = false;
-    });
+    if (mounted) {
+      setState(() {
+        _isResendEnabled = false;
+      });
+    }
 
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      setState(() {
-        if (_remainingTime > 0) {
-          _remainingTime--;
-        } else {
-          _timer.cancel();
-          _isResendEnabled = true;
-          _remainingTime = 0;
-        }
-      });
+      if (mounted) {
+        setState(() {
+          if (_remainingTime > 0) {
+            _remainingTime--;
+          } else {
+            _timer.cancel();
+            _isResendEnabled = true;
+            _remainingTime = 0;
+          }
+        });
+      }
     });
+  }
+
+  @override
+  void dispose() {
+    if (_timer.isActive) {
+      _timer.cancel();
+    }
+    textEditingOtpController.dispose();
+    super.dispose();
   }
 
   TextEditingController textEditingOtpController = TextEditingController();
@@ -205,10 +220,12 @@ class _EmailOtpScreenState extends State<EmailOtpScreen> {
                                               });
 
                                               startResendTimer();
-                                              setState(() {
-                                                _remainingTime = 15;
-                                                _isResendEnabled = false;
-                                              });
+                                              if (mounted) {
+                                                setState(() {
+                                                  _remainingTime = 15;
+                                                  _isResendEnabled = false;
+                                                });
+                                              }
                                             },
                                             child: Text(
                                                 "Resend Code"

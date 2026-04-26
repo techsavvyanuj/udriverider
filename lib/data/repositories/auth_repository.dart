@@ -64,6 +64,7 @@ class AuthRepository {
       {required String phoneNumber,
       required String phoneCountry,
       required String otpValue,
+      String? userType,
       String? firebaseToken}) async {
     if (!phoneCountry.startsWith("+")) {
       phoneCountry = '+$phoneCountry';
@@ -73,10 +74,10 @@ class AuthRepository {
         "phone": phoneNumber,
         "phone_country": phoneCountry,
         "otp_value": otpValue,
+        "user_type": userType ?? "user",
       };
       if (firebaseToken != null) {
         data['firebase_token'] = firebaseToken;
-        data['token'] = firebaseToken;
         data['firebase_auth'] = "1";
       }
       var response = await httpPost(Config.userMobileLogin, data,
@@ -94,6 +95,7 @@ class AuthRepository {
       String? email,
       String? phoneCountry,
       String? defaultCountry,
+      String? userType,
       String? firebaseToken}) async {
     if (!phoneCountry!.startsWith("+")) {
       phoneCountry = '+$phoneCountry';
@@ -103,11 +105,11 @@ class AuthRepository {
       'email': email,
       "phone_country": phoneCountry,
       "default_country": defaultCountry,
-      "first_name": name
+      "first_name": name,
+      "user_type": userType ?? "user",
     };
     if (firebaseToken != null) {
       data['firebase_token'] = firebaseToken;
-      data['token'] = firebaseToken;
       data['firebase_auth'] = "1";
     }
     final response = await httpPost(Config.registerUser, data,
@@ -172,7 +174,6 @@ class AuthRepository {
       };
       if (firebaseToken != null) {
         data['firebase_token'] = firebaseToken;
-        data['token'] = firebaseToken;
         data['firebase_auth'] = "1";
       }
       var response = await httpPost(Config.otpVerification, data,
@@ -204,14 +205,16 @@ class AuthRepository {
     }
   }
 
-  Future<Map<String, dynamic>> socialLogin(
-      String displayName,
-      String email,
-      String id,
-      String profileImage,
-      String loginType,
-      String identityToken,
-      String authorizationCode) async {
+  Future<Map<String, dynamic>> socialLogin({
+    required String displayName,
+    required String email,
+    required String id,
+    required String profileImage,
+    required String loginType,
+    required String identityToken,
+    required String authorizationCode,
+    String? userType,
+  }) async {
     try {
       Map<String, String> postData = {
         "displayName": displayName,
@@ -220,7 +223,8 @@ class AuthRepository {
         "profile_image": profileImage,
         "login_type": loginType,
         "identityToken": identityToken,
-        "authorizationCode": authorizationCode
+        "authorizationCode": authorizationCode,
+        "user_type": userType ?? "user"
       };
       var response = await httpPost(
           context: navigatorKey.currentContext!, Config.socialLogin, postData);
@@ -270,7 +274,6 @@ class AuthRepository {
       };
       if (firebaseToken != null) {
         map['firebase_token'] = firebaseToken;
-        map['token'] = firebaseToken;
         map['firebase_auth'] = "1";
       }
       var response = await httpPost(

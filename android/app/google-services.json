@@ -8,6 +8,43 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:914674822581:android:94d64a3f4aeb7eb36f3dfc",
+        "android_client_info": {
+          "package_name": "com.sizh.rideon.driverridebook.taxiapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "914674822581-pag12das6u5m3785j5ttolpt9k6skvoi.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.sizh.rideon.driverridebook.taxiapp",
+            "certificate_hash": "e1d2450ecc1a9337e896b34695548992ec5f32e9"
+          }
+        },
+        {
+          "client_id": "914674822581-bedljeqoneofrseai6l0jf3eb99gh7j7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAQMYS7L_PsV71SaTUtG3kV2gQpGwqaYyk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "914674822581-bedljeqoneofrseai6l0jf3eb99gh7j7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:914674822581:android:55f158c6a02cd0c16f3dfc",
         "android_client_info": {
           "package_name": "com.udrive.ridertaxiapp.taxiapp"
@@ -15,19 +52,19 @@
       },
       "oauth_client": [
         {
-          "client_id": "914674822581-hvqifdm65lqlcitk44qm23pp3dolqju2.apps.googleusercontent.com",
+          "client_id": "914674822581-cff81krm52fmfjqcrc0eh2dqsciaraee.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.udrive.ridertaxiapp.taxiapp",
-            "certificate_hash": "39b778f8735e313bfe47ce32ecc6f3afb71fe46d"
+            "certificate_hash": "33f549ed9d32e58d10cc8316e7bf256d3bb1e65c"
           }
         },
         {
-          "client_id": "914674822581-uldqcgmej9s9oimbij36s3f7c0pp33nq.apps.googleusercontent.com",
+          "client_id": "914674822581-uepf9vst2e8ee8cvfe0iaid413ufuh41.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.udrive.ridertaxiapp.taxiapp",
-            "certificate_hash": "f377a29ea16c0594b9621ee39b5a0b760679dab1"
+            "certificate_hash": "c20f9976369f04b1c2ef03a6a5da4dba356be9bd"
           }
         },
         {

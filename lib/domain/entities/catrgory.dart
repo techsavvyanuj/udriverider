@@ -54,6 +54,8 @@ class ItemTypes {
   String? status;
   dynamic image;
   String? farePerKm;
+  String? baseFare;
+  String? perMinFare;
   String? mode;
 
   ItemTypes(
@@ -61,6 +63,8 @@ class ItemTypes {
       this.name,
       this.description,
       this.farePerKm,
+      this.baseFare,
+      this.perMinFare,
       this.mode,
       this.status,
       this.image});
@@ -71,7 +75,9 @@ class ItemTypes {
     description = json['description'];
     status = json['status'];
     image = json['image'];
-    farePerKm = json['fare_per_km'];
+    farePerKm = json['fare_per_km']?.toString();
+    baseFare = json['base_fare']?.toString();
+    perMinFare = json['per_min_fare']?.toString();
     mode = json['mode'];
   }
 
@@ -83,6 +89,8 @@ class ItemTypes {
     data['status'] = status;
     data['image'] = image;
     data['fare_per_km'] = farePerKm;
+    data['base_fare'] = baseFare;
+    data['per_min_fare'] = perMinFare;
     data['mode'] = mode;
     return data;
   }

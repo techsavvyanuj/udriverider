@@ -606,6 +606,7 @@ class _SendRideRequestScreenState extends State<SendRideRequestScreen> {
           itemTypeId: selectedItemTypeId,
           estimatedDistance:
               context.read<GetDistanceRouteCubit>().state.distance.toString(),
+          estimatedDurationMin: widget.selectedVehicleData["durationMinutes"] ?? 0,
           pickupAddress: stateData.pickupAddress,
           pickupLat: stateData.pickupAddressLatitude,
           pickupLng: stateData.pickupAddressLongitude,
@@ -753,6 +754,7 @@ class _SendRideRequestScreenState extends State<SendRideRequestScreen> {
   }
 
   void _updateDriverMarkerPosition(double lat, double lng) {
+    if (!mounted) return;
     context.read<UserMarkerCubit>().addOrUpdateMarker(
           LatLng(lat, lng),
           'Driver Location',
@@ -787,11 +789,12 @@ class _SendRideRequestScreenState extends State<SendRideRequestScreen> {
       const Duration(milliseconds: animationDurationMs ~/ steps),
       (timer) {
         if (currentStep >= steps) {
-          timer.cancel();
-          setState(() {
-            driverLat = next.latitude;
-            driverLng = next.longitude;
-          });
+          if (mounted) {
+            setState(() {
+              driverLat = next.latitude;
+              driverLng = next.longitude;
+            });
+          }
           _updateDriverMarkerPosition(driverLat, driverLng);
 
           return;
@@ -800,10 +803,12 @@ class _SendRideRequestScreenState extends State<SendRideRequestScreen> {
         final interpolatedLat = current.latitude + latStep * currentStep;
         final interpolatedLng = current.longitude + lngStep * currentStep;
 
-        setState(() {
-          driverLat = interpolatedLat;
-          driverLng = interpolatedLng;
-        });
+        if (mounted) {
+          setState(() {
+            driverLat = interpolatedLat;
+            driverLng = interpolatedLng;
+          });
+        }
 
         _updateDriverMarkerPosition(interpolatedLat, interpolatedLng);
         currentStep++;
